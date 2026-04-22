@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --deep-pink: #ff85a2; 
+            --soft-pink: #ffb7c5;
+            --white-pink: #fff0f3;
+            --border-pink: #ff4d7d;
+        }
+        body { 
+            margin: 0; 
+            height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%); 
+            font-family: 'Quicksand', sans-serif; 
+            overflow: hidden; 
+        }
+        .card { 
+            text-align: center; 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 30px; 
+            border-radius: 40px; 
+            backdrop-filter: blur(10px); 
+            box-shadow: 0 15px 35px rgba(255, 133, 162, 0.4); 
+            width: 85%; 
+            max-width: 350px; 
+            z-index: 5; /* Di bawah animasi */
+            /* BORDER PINK TEBAL */
+            border: 8px solid var(--soft-pink);
+            outline: 4px solid var(--border-pink);
+            outline-offset: -12px;
+        }
+        .img-box { 
+            width: 160px; 
+            height: 160px; 
+            margin: 0 auto 20px; 
+            border-radius: 50%; 
+            border: 6px solid var(--deep-pink); 
+            overflow: hidden; 
+            background: var(--white-pink);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .main-img { width: 100%; height: 100%; object-fit: cover; }
+        h1 { font-family: 'Caveat', cursive; font-size: 2.8rem; color: var(--deep-pink); margin: 0; text-shadow: 2px 2px #fff; }
+        #message { font-size: 1rem; color: #666; margin: 20px 0; min-height: 85px; line-height: 1.6; font-weight: 500; }
+        .cursor { border-right: 3px solid var(--deep-pink); animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { border-color: transparent; } }
+        .btn { 
+            background: var(--deep-pink); 
+            color: white; 
+            border: none; 
+            padding: 14px 30px; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 1rem;
+            box-shadow: 0 8px 15px rgba(255, 133, 162, 0.5); 
+            outline: none; 
+            z-index: 10;
+        }
+        /* ANIMASI DI ATAS BORDER */
+        .petal { 
+            position: fixed; 
+            top: -10%; 
+            pointer-events: none; 
+            animation: fall linear forwards; 
+            z-index: 999; /* Angka tinggi agar di atas semua elemen */
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="img-box">
+            <img id="display-img" class="main-img" src="media.gif">
+        </div>
+        <h1 id="title">Hey, naaaa!</h1>
+        <p id="message">Buka ini pas kamu ngerasa harinya lagi berat banget ya..<span class="cursor"></span></p>
+        <button class="btn" id="main-btn" onclick="start()">Tap Here ❤️</button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="audio.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let step = 0;
+        let typing = false;
+        const msg = [
+            "I know harinya lagii capee banget, but please don't be too hard on yourself. You've done enough! ✨",
+            "Jangan pernah ngerasa gagal cuma karena lagi butuh istirahat. Gak apa-apa pelan, yang penting gaaa boleee nyerah yaa. ❤️",
+            "Dunia mungkin lagi berisik, tapi inget kamu itu 'center of my world'. Semangat terus! 🌸",
+            "Please don't give up. Masih banyak hal seru yang belum kamu rasakan bareng akuu nantii. 🧸",
+            "Jangan lupa klo aku adalah ultramen. anjayyy, sinii sinii aku cihusss,,mmwahhhh! 💋",
+            "I'm so lucky to have you. Senyum dong, I'm always by your side. Love you more than anything! 🥰"
+        ];
+        const img = ["media1.gif", "media2.gif", "media3.gif", "media4.gif", "media5.gif", "media6.gif"];
+
+        function typeWriter(text) {
+            let i = 0;
+            typing = true;
+            let target = document.getElementById("message");
+            target.innerHTML = "";
+            function ngetik() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(ngetik, 50); 
+                } else {
+                    target.innerHTML += '<span class="cursor"></span>';
+                    typing = false;
+                }
+            }
+            ngetik();
+        }
+
+        function start() {
+            if (typing) return; 
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('main-btn');
+            const imgDisplay = document.getElementById('display-img');
+            music.play().catch(() => {}); 
+            if (step < msg.length) {
+                imgDisplay.src = img[step];
+                typeWriter(msg[step]);
+                btn.innerText = "Next ✨";
+                step++;
+            } else {
+                document.getElementById('title').innerText = "Keep Going!";
+                typeWriter("Semangat terus my fav person! Aku bakal selalu dukung kamu, uwawww. I'm rooting for you! 😘");
+                btn.style.display = "none";
+            }
+            for(let i=0; i<12; i++) create();
+        }
+
+        function create() {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.innerHTML = ['🍭','🎀','✨','💖','☁️','🌸'][Math.floor(Math.random()*6)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = Math.random() * 20 + 20 + 'px';
+            p.style.animationDuration = (Math.random()*2+3)+'s';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
